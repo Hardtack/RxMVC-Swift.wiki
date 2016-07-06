@@ -4,4 +4,4 @@ Model-View-Controller pattern with [RxSwift](https://github.com/ReactiveX/RxSwif
 
 # Contents
 
-*   [Model-View-Controller](mvc)
+*   [Model-View-Controller](Model-View-Controller)
