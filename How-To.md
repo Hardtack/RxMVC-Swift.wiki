@@ -361,3 +361,5 @@ class GitHubSearchViewController: UIViewController, GitHubSearchControllerDelega
 It's pretty long, But we can predict side-effects!
 
 You can make predictable applications by using RxMVC.
+
+See more examples from [source](https://github.com/Hardtack/RxMVC-Swift/tree/develop/Example).
