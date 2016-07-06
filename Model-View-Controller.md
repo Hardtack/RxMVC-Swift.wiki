@@ -49,4 +49,4 @@ So, can we build an application with this pattern?
 
 See the [examples](https://github.com/Hardtack/RxMVC-Swift/tree/develop/Example).
 
-[Or see how to do that](how-to)
+[Or see how to do that.](how-to)
