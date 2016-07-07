@@ -1,9 +1,7 @@
-# GitHub Search
-
 In this page, we will show you how to build an application with *MVC*.
 Let's make a simple GitHub repository searching application.
 
-## Definitions
+# Definitions
 First, define data structures we need.
 
 These are *events* what user can make.
@@ -77,7 +75,7 @@ public struct GitHubAPI {
 }
 ```
 
-## Controller
+# Controller
 
 And now, let's make a controller.
 
@@ -172,7 +170,7 @@ And set `flatMapType` to `FlatMapType.Latest` to ignore the result of previous r
 var flatMapType = FlatMapType.Latest
 ```
 
-## Model
+# Model
 
 Model is pretty simple. It uses `ReducerModel` that accepts `(previousState, action)` pair
 and returns `newState`. (Like [redux's reducer](http://redux.js.org/docs/basics/Reducers.html))
@@ -200,7 +198,7 @@ struct GitHubSearchModel: ReducerModel {
 }
 ```
 
-## View & User Interactable
+# View & User Interactable
 
 We will make *view* and *user interactable* as single struct.
 
@@ -316,7 +314,7 @@ func update(stateStream: Observable<State>) -> Disposable {
 }
 ```
 
-## ViewController
+# ViewController
 
 View controller is just a `context` for RxMVC. Just makes M, V, C and combine them.
 
