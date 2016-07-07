@@ -1,6 +1,4 @@
-# Mode-View-Controller
-
-## Definition
+# Definition
 
 Model-View-Controller(a.k.a. MVC) is long-standing design pattern for user interfaces.
 
@@ -32,9 +30,7 @@ Controller with bidirectional data flows makes a lot of side effects that progra
 
 So we just make unidirectional data flows for less side effects. Like [Flux](https://facebook.github.io/flux/)!
 
-Yes, Flux is a just special case of MVC.
-
-## Data Flow
+# Data Flow
 
 1.  *User* makes an interaction, and *Controller* catch that as *Event*
 
@@ -48,6 +44,18 @@ Yes, Flux is a just special case of MVC.
 5.  *User* makes an interaction, and *Controller* catch that as *Event*
 
 6.  And so on...
+
+# Summary
+
+*  *Controller* is a just stream transformer that converts *Event* stream to *Action* stream.
+
+*  *Model* is a just stream transformer that converts *Action* stream to *State* stream.
+
+*  *View* is a just subscriber that accepts *State* and renders it for *User*.
+
+*  *User Interactable* is a just stream that provides *User*'s interaction as *Event*
+
+These are basic idea of RxMVC. You can build any simple and complex applications without side effects.
 
 See the [examples](https://github.com/Hardtack/RxMVC-Swift/tree/develop/Example) for more details.
 
