@@ -269,7 +269,7 @@ Accepts *events* from views and convert them into *event objects*
 
 throttling the user interaction, so we will not make useless requests.
 
-```
+```swift
 func interact() -> Observable<Event> {
     return [
         searchTextField.rx_text.asDriver().map{text in Event.ChangeSearchText(text)}.throttle(0.5).asObservable(),
