@@ -1,8 +1,8 @@
 # How To
-In this page, we will show you how to build an application with *MVC*.
 
 ## GitHub Search
 
+In this page, we will show you how to build an application with *MVC*.
 Let's make a simple GitHub repository searching application.
 
 ### Definitions
