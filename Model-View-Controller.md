@@ -35,9 +35,9 @@ So we just make unidirectional data flows for less side effects. Like [Flux](htt
 1.  *User* makes an interaction, and *Controller* catch that as *Event*
 
 2.  *Controller* do some business logic (like HTTP request, database query, ...) 
-    and sends *Commands* to *Model*. (ex. `IncreaseNumber`, `SaveUserList(users)`)
+    and sends *Actions* to *Model*. (ex. `IncreaseNumber`, `SaveUserList(users)`)
 
-3.  *Model* mutates the *State* based on *Commands* and notify the result of mutation *View*.
+3.  *Model* mutates the *State* based on *Actions* and notify the result of mutation *View*.
 
 4.  *View* renders *State* to something that user can see.
 
