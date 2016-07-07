@@ -25,7 +25,7 @@ By the above definition, this can be illustrated by following chart.
 The following one is **not** what we want:
 
 [<img src="https://raw.githubusercontent.com/Hardtack/RxMVC-Swift/develop/Resources/MVC_Cocoa.png"
-     width="200px"
+     width="250px"
      height="auto" />](https://raw.githubusercontent.com/Hardtack/RxMVC-Swift/develop/Resources/MVC_Cocoa.png)
 
 Controller with bidirectional data flows makes a lot of side effects that programmers can not control.
