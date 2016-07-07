@@ -55,7 +55,7 @@ So we just make unidirectional data flows for less side effects. Like [Flux](htt
 
 *  *User Interactable* is a just stream that provides *User*'s interaction as *Event*
 
-These are basic idea of RxMVC. You can build any simple and complex applications without side effects.
+These are basic idea of RxMVC. You can build any simple and complex applications without unpredictable side effects.
 
 See the [examples](https://github.com/Hardtack/RxMVC-Swift/tree/develop/Example) for more details.
 
