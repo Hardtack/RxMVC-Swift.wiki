@@ -10,7 +10,9 @@ It has **three** important components:
 
 *   View - is what user can see
 
-*   Controller - Yeah controller's definition is unclear. But let's define it clearly just for RxMVC
+*   Controller - Controller's definition is generally unclear. 
+    
+    But let's define it clearly at here.
 
     **Controller** converts user's inputs to model commands.
 
