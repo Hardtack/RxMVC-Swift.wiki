@@ -47,4 +47,4 @@ Yes, Flux is a just special case of MVC.
 
 See the [examples](https://github.com/Hardtack/RxMVC-Swift/tree/develop/Example) for more details.
 
-Or see [Tutorial.](tutorial)
+Or see [Tutorial](Tutorial).
