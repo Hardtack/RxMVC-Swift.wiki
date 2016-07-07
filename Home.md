@@ -2,7 +2,7 @@
 
 Model-View-Controller pattern with [RxSwift](https://github.com/ReactiveX/RxSwift).
 
-# Contents
+# Table of Contents
 
 *   [Model-View-Controller](Model-View-Controller)
 
