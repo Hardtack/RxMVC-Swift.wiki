@@ -45,6 +45,18 @@ So we just make unidirectional data flows for less side effects. Like [Flux](htt
 
 6.  And so on...
 
+# Combining
+
+This is how we combine *Model*, *View*, *Controller*, and *UserInteractable*.
+
+```swift
+let eventStream = userInteractable.interact()
+let actionStream = controller.use(eventStream)
+let stateStream = model.manipulate(actionStream)
+let disposable = view.update(stateStream)
+disposable.addDisposableTo(disposeBag)
+```
+
 # Summary
 
 *  *Controller* is a just stream transformer that converts *Event* stream to *Action* stream.
