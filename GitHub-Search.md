@@ -7,30 +7,30 @@ First, define data structures we need.
 These are *events* what user can make.
 ```swift
 enum GitHubSearchEvent {
-    case ChangeSearchText(String) // User changes search text
-    case SelectRepository(Repository) // User selects a repository from search results.
-}    
+    case changeSearchText(String)
+    case selectRepository(Repository)
+}
 ```
 
 These are *actions* (model commands) what controller can make.
 ```swift
 enum GitHubSearchAction {
-    case UpdateQuery(String?) // Update query for searching
-    case UpdateRepositories([Repository]) // Update repository list
-    case RepositoriesError(ErrorType) // Set error
+    case updateQuery(String?)
+    case updateRepositories([Repository])
+    case repositoriesError(Error)
 }
 ```
 
 And these are *states* that model can have.
 ```swift
 enum RepositoriesState {
-    case Some([Repository]) // Repositories exist
-    case Error(ErrorType) // Error occurred
+    case some([Repository])
+    case error(Error)
 }
 
 struct GitHubSearchState {
-    let query: String? // Current query
-    let repositories: RepositoriesState // Current state for repository list
+    let query: String?
+    let repositories: RepositoriesState
 }
 ```
 
@@ -53,11 +53,11 @@ import Alamofire
 import RxAlamofire
 
 public struct GitHubAPI {
-    let manager: Manager
+    let manager: SessionManager
     
-    func searchRepo(key: String) -> Observable<[Repository]> {
-        let URL = NSURL(string: "https://api.github.com/search/repositories")!
-        return manager.rx_JSON(.GET, URL, parameters: ["q": key]).map { data in
+    func searchRepo(_ key: String) -> Observable<[Repository]> {
+        let URL = Foundation.URL(string: "https://api.github.com/search/repositories")!
+        return manager.rx.JSON(.get, URL, parameters: ["q": key]).map { data in
             if let data = data as? Dictionary<String, NSObject> {
                 let items = data["items"]
                 if let items = items as? [Dictionary<String, NSObject>] {
@@ -88,14 +88,14 @@ import RxMVC
 
 
 protocol GitHubSearchControllerDelegate: class {
-    func openURL(url: NSURL)
+    func openURL(_ url: URL)
 }
 
 struct GitHubSearchController: FlatMapController {
     typealias Event = GitHubSearchEvent
     typealias Action = GitHubSearchAction
     
-    var flatMapType = FlatMapType.Latest
+    var flatMapType = FlatMapType.latest
     
     weak var delegate: GitHubSearchControllerDelegate?
     
@@ -103,22 +103,22 @@ struct GitHubSearchController: FlatMapController {
         self.delegate = delegate
     }
     
-    func flatMapEventToAction(event: Event) -> Observable<Action> {
+    func flatMapEventToAction(_ event: Event) -> Observable<Action> {
         switch event {
-        case .ChangeSearchText(let text):
-            let query = text.stringByTrimmingCharactersInSet(NSCharacterSet.whitespaceCharacterSet())
+        case .changeSearchText(let text):
+            let query = text.trimmingCharacters(in: CharacterSet.whitespaces)
             if query == "" {
-                return Observable.of(Action.UpdateQuery(nil), Action.UpdateRepositories([]))
+                return Observable.of(Action.updateQuery(nil), Action.updateRepositories([]))
             } else {
-                return Observable.just(Action.UpdateQuery(query)).concat(
-                    GitHubAPI(manager: Manager.sharedInstance).searchRepo(query).map { repositories in
-                        return Action.UpdateRepositories(repositories)
+                return Observable.just(Action.updateQuery(query)).concat(
+                    GitHubAPI(manager: SessionManager.default).searchRepo(query).map { repositories in
+                        return Action.updateRepositories(repositories)
                     }.asDriver(onErrorRecover: { (error) -> Driver<Action> in
-                        return Driver.just(Action.RepositoriesError(error))
+                        return Driver.just(Action.repositoriesError(error))
                     }))
             }
-        case .SelectRepository(let repository):
-            if let url = NSURL(string: repository.htmlURL) {
+        case .selectRepository(let repository):
+            if let url = URL(string: repository.htmlURL) {
                 self.delegate?.openURL(url)
             }
             return Observable.empty()
