@@ -2,8 +2,8 @@ These tutorials shows that how to implement simple & complex application with Re
 
 # Table of Contents
 
-*   [Up & Down](Up Down)
+*   [Up & Down](Up-Down)
 
 *   [Table](Table)
 
-*   [GitHub Search](GitHub Search)
+*   [GitHub Search](GitHub-Search)
